@@ -1,26 +1,125 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F4F1EA;
+  --foreground: #141413;
+  --surface: #FAF8F3;
+  --surface-muted: #E9E4D8;
+  --accent-lime: #A3E635;
+  --accent-yellow: #FACC15;
+  --accent-sky: #38BDF8;
+  --accent-violet: #A78BFA;
+  --accent-coral: #FB7185;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-accent-lime: var(--accent-lime);
+  --color-accent-yellow: var(--accent-yellow);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: #F4F1EA;
+  color: #141413;
+  scroll-behavior: auto;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F4F1EA;
+  color: #141413;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-bricolage), var(--font-jakarta), sans-serif;
+}
+
+.font-brand {
+  font-family: var(--font-syne), var(--font-bricolage), sans-serif;
+}
+
+/* Neo-Brutalist Structural Primitives */
+.brutal-box {
+  background-color: #FAF8F3;
+  border: 3px solid #141413;
+  box-shadow: 8px 8px 0 #141413;
+}
+
+.brutal-box-lg {
+  background-color: #FAF8F3;
+  border: 3px solid #141413;
+  box-shadow: 12px 12px 0 #141413;
+}
+
+.brutal-btn {
+  border: 3px solid #141413;
+  box-shadow: 5px 5px 0 #141413;
+  transition: transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1),
+    box-shadow 0.14s cubic-bezier(0.2, 0.9, 0.3, 1),
+    background-color 0.14s ease;
+}
+
+.brutal-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #141413;
+}
+
+.brutal-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #141413;
+}
+
+.brutal-btn-sm {
+  border: 2px solid #141413;
+  box-shadow: 3px 3px 0 #141413;
+  transition: transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1),
+    box-shadow 0.14s cubic-bezier(0.2, 0.9, 0.3, 1),
+    background-color 0.14s ease;
+}
+
+.brutal-btn-sm:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #141413;
+}
+
+.brutal-btn-sm:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #141413;
+}
+
+.brutal-tag {
+  border: 2px solid #141413;
+  box-shadow: 3px 3px 0 #141413;
+}
+
+@keyframes brutal-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-brutal-marquee {
+  animation: brutal-marquee 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
