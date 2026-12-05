@@ -621,43 +621,31 @@ export default function TableChaosGame() {
             </p>
           </div>
 
-          {/* Colorway Swatches + Primary Controls */}
-          <div className="flex flex-col sm:flex-row sm:items-end gap-2 sm:gap-4">
-            <div className="hidden sm:block brutal-box p-1.5 sm:p-3 bg-[#FAF8F3]">
-              <div className="hidden sm:flex items-center justify-between gap-4 mb-2">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#141413]">
-                  SABOTAJCI KUŞ RENGİ
-                </span>
-                <span className="font-mono text-[11px] font-bold uppercase px-2 py-0.5 bg-[#141413] text-[#FAF8F3]">
-                  {currentColorObj.label}
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center justify-between sm:justify-start gap-1.5 sm:gap-2">
-                {BUDGIE_COLORWAYS.map((option) => {
-                  const isActive = birdColor === option.id;
-                  return (
-                    <button
-                      key={option.id}
-                      type="button"
-                      onClick={() => handleColorSwitch(option.id, option.label)}
-                      aria-label={`Kuş rengini ${option.label} yap`}
-                      aria-pressed={isActive}
-                      className={`min-w-[44px] min-h-[44px] px-2.5 flex items-center justify-center sm:justify-start gap-2 cursor-pointer font-mono text-xs font-bold uppercase brutal-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141413] ${
-                        isActive
-                          ? "bg-[#141413] text-[#FAF8F3]"
-                          : "bg-[#FAF8F3] text-[#141413]"
-                      }`}
-                    >
-                      <span
-                        className="w-4 h-4 border-2 border-[#141413] shrink-0"
-                        style={{ backgroundColor: option.hex }}
-                        aria-hidden="true"
-                      />
-                      <span className="hidden sm:inline">{option.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
+          {/* Compact Colorway Swatches + Single-Row Controls */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 shrink-0">
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-[#FAF8F3] border-[3px] border-[#141413] shadow-[4px_4px_0_#141413] shrink-0">
+              <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#141413]/75 mr-1">
+                RENK
+              </span>
+              {BUDGIE_COLORWAYS.map((option) => {
+                const isActive = birdColor === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    title={option.label}
+                    onClick={() => handleColorSwitch(option.id, option.label)}
+                    aria-label={`Kuş rengini ${option.label} yap`}
+                    aria-pressed={isActive}
+                    className={`w-8 h-8 flex items-center justify-center border-2 border-[#141413] cursor-pointer transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141413] ${
+                      isActive
+                        ? "ring-2 ring-[#141413] ring-offset-1 scale-105"
+                        : "opacity-80 hover:opacity-100"
+                    }`}
+                    style={{ backgroundColor: option.hex }}
+                  />
+                );
+              })}
             </div>
 
             <div className="grid grid-cols-[1fr_1fr_auto] sm:flex items-center gap-2 sm:gap-3">
