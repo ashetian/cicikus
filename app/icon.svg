@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="2" y="2" width="60" height="60" fill="#A3E635" stroke="#141413" stroke-width="4"/>
+  <!-- Sky-blue body -->
+  <path d="M14 60C14 45 20 38 32 38C44 38 50 45 50 60H14Z" fill="#38BDF8" stroke="#141413" stroke-width="3.5"/>
+  <!-- White head -->
+  <circle cx="32" cy="27" r="16" fill="#FAF8F3" stroke="#141413" stroke-width="3.5"/>
+  <!-- Blue cere -->
+  <ellipse cx="32" cy="27" rx="5.5" ry="3.2" fill="#7C9CF5" stroke="#141413" stroke-width="2"/>
+  <!-- Yellow beak -->
+  <path d="M27.5 29.5H36.5L32 38.5L27.5 29.5Z" fill="#FACC15" stroke="#141413" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Glossy eyes -->
+  <circle cx="23.5" cy="24" r="3.4" fill="#141413"/>
+  <circle cx="22.5" cy="22.8" r="1.1" fill="#FAF8F3"/>
+  <circle cx="40.5" cy="24" r="3.4" fill="#141413"/>
+  <circle cx="39.5" cy="22.8" r="1.1" fill="#FAF8F3"/>
+  <!-- Cheek spots -->
+  <circle cx="21" cy="33" r="2" fill="#141413"/>
+  <circle cx="43" cy="33" r="2" fill="#141413"/>
+</svg>

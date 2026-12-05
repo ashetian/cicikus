@@ -227,29 +227,29 @@ function build3DAccessories() {
     metalness: 0.15,
   });
 
-  // 1. Brutalist 3D Sunglasses — clearly outside front face (bird front extends to z ≈ +0.55)
+  // 1. Snug Brutalist 3D Sunglasses — sitting cleanly over the budgie's eyes
   const sunglasses = new THREE.Group();
-  sunglasses.position.set(0, 0.02, 0.57);
-  const frameGeo = new THREE.BoxGeometry(0.32, 0.17, 0.06);
+  sunglasses.position.set(0, -0.02, 0.38);
+  const frameGeo = new THREE.BoxGeometry(0.2, 0.11, 0.045);
   const leftFrame = new THREE.Mesh(frameGeo, blackMat);
-  leftFrame.position.set(-0.19, 0, 0);
+  leftFrame.position.set(-0.135, 0, 0);
   const rightFrame = new THREE.Mesh(frameGeo, blackMat);
-  rightFrame.position.set(0.19, 0, 0);
+  rightFrame.position.set(0.135, 0, 0);
   const bridge = new THREE.Mesh(
-    new THREE.BoxGeometry(0.14, 0.055, 0.06),
+    new THREE.BoxGeometry(0.08, 0.035, 0.045),
     blackMat
   );
-  bridge.position.set(0, 0.02, 0);
-  const lensGeo = new THREE.BoxGeometry(0.25, 0.115, 0.075);
+  bridge.position.set(0, 0.015, 0);
+  const lensGeo = new THREE.BoxGeometry(0.155, 0.075, 0.055);
   const leftLens = new THREE.Mesh(lensGeo, lensMat);
-  leftLens.position.set(-0.19, 0, 0.01);
+  leftLens.position.set(-0.135, 0, 0.008);
   const rightLens = new THREE.Mesh(lensGeo, lensMat);
-  rightLens.position.set(0.19, 0, 0.01);
-  const armGeo = new THREE.BoxGeometry(0.045, 0.045, 0.54);
+  rightLens.position.set(0.135, 0, 0.008);
+  const armGeo = new THREE.BoxGeometry(0.028, 0.028, 0.34);
   const leftArm = new THREE.Mesh(armGeo, blackMat);
-  leftArm.position.set(-0.34, 0.02, -0.26);
+  leftArm.position.set(-0.235, 0.015, -0.17);
   const rightArm = new THREE.Mesh(armGeo, blackMat);
-  rightArm.position.set(0.34, 0.02, -0.26);
+  rightArm.position.set(0.235, 0.015, -0.17);
   sunglasses.add(
     leftFrame,
     rightFrame,
@@ -262,12 +262,12 @@ function build3DAccessories() {
   sunglasses.visible = false;
   anchor.add(sunglasses);
 
-  // 2. Royal 3D Gold Crown — perched clearly on top of the head (top of head ≈ y +0.72)
+  // 2. Snug Royal 3D Gold Crown — perched right on the white crown feathers
   const crown = new THREE.Group();
-  crown.position.set(0, 0.34, 0.04);
+  crown.position.set(0, 0.25, 0.01);
   crown.rotation.z = -0.14;
   const crownBase = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.28, 0.23, 0.2, 6),
+    new THREE.CylinderGeometry(0.17, 0.14, 0.12, 6),
     goldMat
   );
   crownBase.castShadow = true;
@@ -275,18 +275,18 @@ function build3DAccessories() {
   for (let i = 0; i < 6; i++) {
     const ang = (i / 6) * Math.PI * 2;
     const spike = new THREE.Mesh(
-      new THREE.ConeGeometry(0.085, 0.22, 4),
+      new THREE.ConeGeometry(0.05, 0.13, 4),
       goldMat
     );
-    spike.position.set(Math.cos(ang) * 0.22, 0.19, Math.sin(ang) * 0.22);
+    spike.position.set(Math.cos(ang) * 0.135, 0.115, Math.sin(ang) * 0.135);
     spike.castShadow = true;
     crown.add(spike);
 
     const gem = new THREE.Mesh(
-      new THREE.SphereGeometry(0.05, 10, 10),
+      new THREE.SphereGeometry(0.03, 10, 10),
       i % 2 === 0 ? limeMat : coralMat
     );
-    gem.position.set(Math.cos(ang) * 0.26, 0.01, Math.sin(ang) * 0.26);
+    gem.position.set(Math.cos(ang) * 0.16, 0.0, Math.sin(ang) * 0.16);
     crown.add(gem);
   }
   crown.visible = false;
