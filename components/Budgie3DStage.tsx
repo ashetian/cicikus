@@ -292,31 +292,31 @@ function build3DAccessories() {
   crown.visible = false;
   anchor.add(crown);
 
-  // 3. Chunky Lime 3D DJ Headphones — wide arch & earcups clearly outside head width (x ≈ ±0.50)
+  // 3. Snug Lime 3D DJ Headphones — hugging the budgie's head cleanly
   const headphones = new THREE.Group();
-  headphones.position.set(0, 0.04, 0.04);
+  headphones.position.set(0, -0.04, 0.04);
   const band = new THREE.Mesh(
-    new THREE.TorusGeometry(0.54, 0.06, 12, 36, Math.PI),
+    new THREE.TorusGeometry(0.36, 0.036, 12, 36, Math.PI),
     blackMat
   );
-  band.position.y = 0.02;
+  band.position.y = 0.0;
   headphones.add(band);
   [-1, 1].forEach((side) => {
     const cup = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.18, 0.18, 0.13, 20),
+      new THREE.CylinderGeometry(0.115, 0.115, 0.085, 20),
       limeMat
     );
     cup.rotation.z = Math.PI / 2;
-    cup.position.set(side * 0.56, 0.01, 0.02);
+    cup.position.set(side * 0.37, 0.0, 0.01);
     cup.castShadow = true;
     headphones.add(cup);
 
     const pad = new THREE.Mesh(
-      new THREE.TorusGeometry(0.15, 0.05, 12, 24),
+      new THREE.TorusGeometry(0.1, 0.03, 12, 24),
       blackMat
     );
     pad.rotation.y = Math.PI / 2;
-    pad.position.set(side * 0.49, 0.01, 0.02);
+    pad.position.set(side * 0.33, 0.0, 0.01);
     headphones.add(pad);
   });
   headphones.visible = false;
