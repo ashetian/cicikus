@@ -17,6 +17,7 @@ import {
   ChevronRight,
   Feather,
   Radio,
+  Heart,
 } from "lucide-react";
 import { birdAudio } from "@/lib/birdAudio";
 
@@ -608,8 +609,13 @@ export default function ChaosTimeline() {
 
               <div className="flex flex-col sm:items-end gap-1 sm:gap-1.5 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#FAF8F3]/80 pb-1 sm:pb-2">
                 <span>Kuşlar Arşivi • Gaga, Tüy ve Masum Sabotaj</span>
-                <span className="text-[#FACC15]">
-                  İstanbul Atölyesi — Tüm Hakları Avize Üstünde Saklıdır
+                <span className="inline-flex items-center gap-1.5 text-[#FACC15]">
+                  <span>made with</span>
+                  <Heart
+                    className="w-3.5 h-3.5 fill-[#FB7185] text-[#FB7185] inline-block shrink-0"
+                    aria-label="kalp"
+                  />
+                  <span>by ashetian — Tüm Hakları Avize Üstünde Saklıdır</span>
                 </span>
               </div>
             </div>
